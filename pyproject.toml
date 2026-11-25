@@ -4,4 +4,9 @@ version = "0.1.0"
 description = "Hotel Revenue Analysis Project"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.1",
+    "pymysql>=1.2.4",
+    "sqlalchemy>=2.1.9",
+]

@@ -1,5 +1,52 @@
+import pandas as pd
+from sqlalchemy import create_engine
+
+user = ""
+password = ""
+host = "localhost"
+port = 3306
+database = ""
+
+spreadsheet = "./sources/hotel_revenue_historical_full-2.xlsx"
+
+initial_year = 2018
+final_year = 2020
+
+
+def format_column_names(df: pd.DataFrame):
+    df.columns = [c.strip().lower().replace(" ", "_") for c in df.columns]
+
+
+def load_spredsheet():
+    dfs = dict()
+
+    sheets = [
+        *{str(year) for year in range(initial_year, final_year + 1)},
+        "meal_cost",
+        "market_segment",
+    ]
+
+    for sheet in sheets:
+        print(f"# {sheet}\n")
+
+        df = pd.read_excel(spreadsheet, sheet_name=sheet)
+        format_column_names(df)
+
+        print(df.head(5))
+
+        dfs[sheet] = df
+
+    return dfs
+
+
 def main():
     print("Hello from hotel-data-projecto!")
+
+    engine = create_engine(
+        f"mysql+pymysql://{user}:{password}@{host}:{port}/{database}"
+    )
+
+    dfs = load_spredsheet()
 
 
 if __name__ == "__main__":
