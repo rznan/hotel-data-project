@@ -2,7 +2,7 @@ import os
 
 import pandas as pd
 from dotenv import load_dotenv
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, types
 
 load_dotenv()
 
@@ -22,6 +22,20 @@ def format_column_names(df: pd.DataFrame):
     df.columns = [c.strip().lower().replace(" ", "_") for c in df.columns]
 
 
+def build_dtype_map(df: pd.DataFrame) -> dict[str, types.TypeEngine]:
+    bool_cols = {"is_canceled", "is_repeated_guest"}
+    integer_cols = {"children"}
+    dtype_map: dict[str, types.TypeEngine] = {}
+
+    for col in df.columns:
+        if col in bool_cols:
+            dtype_map[col] = types.Boolean()
+        elif pd.api.types.is_integer_dtype(df[col]) or col in integer_cols:
+            dtype_map[col] = types.Integer()
+
+    return dtype_map
+
+
 def load_spredsheet() -> dict[str, pd.DataFrame]:
     dfs: dict[str, pd.DataFrame] = dict()
 
@@ -36,6 +50,10 @@ def load_spredsheet() -> dict[str, pd.DataFrame]:
 
         df = pd.read_excel(spreadsheet, sheet_name=sheet)
         format_column_names(df)
+
+        for col in ("is_canceled", "is_repeated_guest"):
+            if col in df.columns:
+                df[col] = df[col].astype(bool)
 
         print(df.head(5))
 
@@ -56,8 +74,9 @@ def main():
 
     print("# SAVING TO DATABASE #")
     for name, df in dfs.items():
-        print(f"# Saving { name } to { database } database\n")
-        df.to_sql(name, engine, if_exists="replace")
+        print(f"# Saving {name} to {database} database\n")
+        dtype_map = build_dtype_map(df)
+        df.to_sql(name, engine, if_exists="replace", dtype=dtype_map)
 
 
 if __name__ == "__main__":
