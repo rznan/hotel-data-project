@@ -1,0 +1,7 @@
+[project]
+name = "hotel-data-projecto"
+version = "0.1.0"
+description = "Hotel Revenue Analysis Project"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
