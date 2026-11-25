@@ -1,11 +1,16 @@
+import os
+
 import pandas as pd
 from sqlalchemy import create_engine
+from dotenv import load_dotenv
 
-user = ""
-password = ""
-host = "localhost"
-port = 3306
-database = ""
+load_dotenv()
+
+user = os.environ.get("USER")
+password = os.environ.get("PASSWORD")
+host = os.environ.get("HOST")
+port = os.environ.get("PORT")
+database = os.environ.get("DATABASE")
 
 spreadsheet = "./sources/hotel_revenue_historical_full-2.xlsx"
 

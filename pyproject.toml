@@ -5,6 +5,7 @@ description = "Hotel Revenue Analysis Project"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "dotenv>=0.9.9",
     "openpyxl>=3.1.5",
     "pandas>=3.1.1",
     "pymysql>=1.2.4",
