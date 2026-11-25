@@ -1,8 +1,8 @@
 import os
 
 import pandas as pd
-from sqlalchemy import create_engine
 from dotenv import load_dotenv
+from sqlalchemy import create_engine
 
 load_dotenv()
 
@@ -22,8 +22,8 @@ def format_column_names(df: pd.DataFrame):
     df.columns = [c.strip().lower().replace(" ", "_") for c in df.columns]
 
 
-def load_spredsheet():
-    dfs = dict()
+def load_spredsheet() -> dict[str, pd.DataFrame]:
+    dfs: dict[str, pd.DataFrame] = dict()
 
     sheets = [
         *{str(year) for year in range(initial_year, final_year + 1)},
@@ -51,7 +51,13 @@ def main():
         f"mysql+pymysql://{user}:{password}@{host}:{port}/{database}"
     )
 
+    print("# LOADING SPREADSHEET #")
     dfs = load_spredsheet()
+
+    print("# SAVING TO DATABASE #")
+    for name, df in dfs.items():
+        print(f"# Saving { name } to { database } database\n")
+        df.to_sql(name, engine, if_exists="replace")
 
 
 if __name__ == "__main__":

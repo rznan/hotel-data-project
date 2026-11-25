@@ -5,13 +5,19 @@ a database and analysing it to answer some simple questions. The original projec
 [here](https://absentdata.com/data-analysis/data-analysis-mastery-step-by-step-portfolio-project-guide/).
 
 The Questions to answer:
+
 - "Is our hotel revenue growing by year?"
 - "Should we increase our parking size?"
 - "What trends can we see in the data?"
 
 ## The Pipeline
+
 1. create the mysql database
 2. querry data with SQL
 3. integrate with powerBI
 4. create visualizations on powerBI
 
+## Running
+
+1. First configure the database using the `.env`. See `./.env.example`.
+2. Run `uv run main.py` to load the data into the database.
