@@ -19,5 +19,6 @@ The Questions to answer:
 
 ## Running
 
-1. First configure the database using the `.env`. See `./.env.example`.
-2. Run `uv run main.py` to load the data into the database.
+1. First configure the database using the `.env`. See `./.env.example`;
+2. Run `uv run main.py` to load the data into the database;
+3. configure the PowerBI database connection with querries commented with "For PowerBI";

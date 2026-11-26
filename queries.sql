@@ -1,3 +1,5 @@
+-- Querry 1 - For PowerBI
+
 CREATE TEMPORARY TABLE IF NOT EXISTS hotels AS (
     SELECT * FROM `2018`
     UNION
@@ -16,6 +18,7 @@ FROM
     LEFT JOIN meal_cost
         ON meal_cost.meal = hotels.meal
 
+-- Querry 2 - Growth Analysis
 
 SELECT
     arrival_date_year as year,
@@ -27,6 +30,27 @@ GROUP BY
     arrival_date_year,
     hotel
 ;
+
+
+-- Querry 3 - Parking Analysis - For PowerBI
+
+CREATE TEMPORARY TABLE IF NOT EXISTS hotels AS (
+    SELECT * FROM `2018`
+    UNION
+    SELECT * FROM `2019`
+    UNION
+    SELECT * FROM `2020`
+);
+
+
+SELECT
+    *
+FROM
+    hotels
+    LEFT JOIN market_segment
+        ON hotels.market_segment = market_segment.market_segment
+    LEFT JOIN meal_cost
+        ON meal_cost.meal = hotels.meal
 
 
 WITH RECURSIVE calendario_estadia AS (
@@ -67,3 +91,12 @@ FROM calendario_estadia
 WHERE dia_estacionamento IS NOT NULL
 GROUP BY dia_estacionamento
 ORDER BY dia_estacionamento;
+
+
+-- Querry 4 - For PowerBI
+
+SELECT * FROM market_segment;
+
+-- Querry 5 - For PowerBI
+
+SELECT * FROM meal_cost;
