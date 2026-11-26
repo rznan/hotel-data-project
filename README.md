@@ -6,9 +6,9 @@ a database and analysing it to answer some simple questions. The original projec
 
 The Questions to answer:
 
-- "Is our hotel revenue growing by year?"
-- "Should we increase our parking size?"
-- "What trends can we see in the data?"
+- [x] "Is our hotel revenue growing by year?"
+- [x] "Should we increase our parking size?"
+- [x] "What trends can we see in the data?"
 
 ## The Pipeline
 
